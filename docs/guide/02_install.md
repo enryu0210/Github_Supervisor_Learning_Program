@@ -105,7 +105,7 @@ py -m pipx install "<다운로드한 Wheel 파일의 전체 경로>"
 설치 예시:
 
 ```powershell
-py -m pipx install ".\gitcoach-0.0.1-py3-none-any.whl"
+py -m pipx install ".\gitcoach-1.0.0-py3-none-any.whl"
 ```
 
 위 파일명은 예시이며, 실제 배포된 버전에 맞게 변경합니다.
