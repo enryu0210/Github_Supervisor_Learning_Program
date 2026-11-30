@@ -32,15 +32,15 @@ Git에 익숙하지 않은 사람은 다음과 같은 실수를 자주 합니다
 - **범위**: 막기만 하는 GitHub 브랜치 보호와 달리 **PR 밖의 행동까지** 감지·기록
 - **도그푸딩**: 우리 팀 레포에 직접 적용하며 개발 → 실제 사용 데이터가 곧 결과물
 
-## 기술 스택 (예정)
+## 기술 스택
 
 | 영역 | 도구 |
 |---|---|
-| 메인 프로그램 | 로컬 CLI 또는 상시 실행되는 백그라운드 프로그램 |
+| 메인 프로그램 | 로컬 CLI(`gitcoach`) + GitHub 감시 프로그램(`watcher`) |
 | LLM | [Ollama](https://ollama.com) + Gemma 4 (e2b) — 오픈소스 |
 | DB / 로그 저장 | Supabase |
 | 대시보드 배포 | Vercel |
-| 실행 환경 | Docker Compose (컨테이너 3종 이상, 구현하며 확정) |
+| 실행 환경 | Docker Compose (`ollama` · `watcher` · `dashboard`) |
 
 ## 사용자 설치 가이드
 
@@ -48,10 +48,11 @@ Git에 익숙하지 않은 사람은 다음과 같은 실수를 자주 합니다
 별도의 Python 가상환경 활성화 없이 GitCoach를 사용할 수 있습니다.
 
 - [GitCoach 사용자 설치 가이드](docs/guide/02_install.md)
+- [v1.0.0 릴리스 노트](docs/release/v1.0.0.md)
 
 ## 로컬 실행
 
-지금은 `watcher`와 `dashboard`가 빈 컨테이너이며, 기능이 생기는 대로 채웁니다.
+`dashboard` 컨테이너는 아직 빈 컨테이너입니다. 대시보드는 [`dashboard/README.md`](dashboard/README.md)를 참고해 따로 실행합니다.
 
 ```bash
 cp .env.example .env                                # 실제 키 값은 .env에만 적습니다
@@ -74,6 +75,8 @@ docker compose exec ollama ollama pull gemma4:e2b   # 최초 1회, 모델은 볼
 
 문서는 `develop` 브랜치에서 관리합니다.
 
+- 릴리스 노트: [`docs/release/`](docs/release/)
+- CLI 개발 가이드: [`docs/guide/01_cli.md`](docs/guide/01_cli.md)
 - 회의록: [`docs/conference/`](https://github.com/enryu0210/Github_Supervisor_Learning_Program/tree/develop/docs/conference)
 
 ## 라이선스
