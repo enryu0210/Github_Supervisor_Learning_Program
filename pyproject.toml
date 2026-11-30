@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gitcoach"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = [
+    "typer",
+    "rich",
+    "httpx",
+    "supabase",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[project.scripts]
+gitcoach = "gitcoach.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gitcoach", "src/watcher"]
